@@ -1,6 +1,6 @@
 {
 	"name": "@dsbunny/viewport-agent-schema",
-	"version": "3.0.3",
+	"version": "4.0.4",
 	"description": "Schema for Viewport Agent API",
 	"type": "module",
 	"main": "dist/index.js",

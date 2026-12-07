@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
@@ -22,6 +29,7 @@ export const GetScreenshotRequestSchema = z.object({
 	description: 'Get screenshot request schema',
 });
 export type GetScreenshotRequest = z.infer<typeof GetScreenshotRequestSchema>;
+
 export const GetScreenshotResponseSchema = z.object({
 	'@type': z.literal('GetScreenshotResponse')
 		.describe('Type of the get screenshot response'),
@@ -58,7 +66,9 @@ export const ViewportAgentResponseSchema = z.union([
 export type ViewportAgentResponse = z.infer<typeof ViewportAgentResponseSchema>;
 // #endregion
 
-export const ViewportIdParamsSchema = z.object({ viewportId: z.string() }).register(dsbunnyRegistry, {
+export const ViewportIdParamsSchema = z.object({
+	viewport_id: z.string(),
+}).register(dsbunnyRegistry, {
 	id: 'ViewportIdParamsSchema',
 	description: 'ViewportIdParams schema',
 });

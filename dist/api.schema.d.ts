@@ -35,7 +35,7 @@ export declare const ViewportAgentResponseSchema: z.ZodUnion<readonly [z.ZodObje
 }, z.core.$strip>]>;
 export type ViewportAgentResponse = z.infer<typeof ViewportAgentResponseSchema>;
 export declare const ViewportIdParamsSchema: z.ZodObject<{
-    viewportId: z.ZodString;
+    viewport_id: z.ZodString;
 }, z.core.$strip>;
 export type ViewportIdParams = z.infer<typeof ViewportIdParamsSchema>;
 //# sourceMappingURL=api.schema.d.ts.map
