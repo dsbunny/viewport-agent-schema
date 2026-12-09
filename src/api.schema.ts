@@ -21,15 +21,6 @@ export const ViewportAgentPingResponseSchema = z.object({
 });
 export type ViewportAgentPingResponse = z.infer<typeof ViewportAgentPingResponseSchema>;
 
-export const GetScreenshotRequestSchema = z.object({
-	'@type': z.literal('GetScreenshotRequest')
-		.describe('Type of the get screenshot request'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetScreenshotRequestSchema',
-	description: 'Get screenshot request schema',
-});
-export type GetScreenshotRequest = z.infer<typeof GetScreenshotRequestSchema>;
-
 export const GetScreenshotResponseSchema = z.object({
 	'@type': z.literal('GetScreenshotResponse')
 		.describe('Type of the get screenshot response'),
@@ -48,13 +39,12 @@ export const GetScreenshotResponseSchema = z.object({
 export type GetScreenshotResponse = z.infer<typeof GetScreenshotResponseSchema>;
 
 // #region API
-export const ViewportAgentRequestSchema = z.union([
-	GetScreenshotRequestSchema,
+export const ViewportAgentBodySchema = z.union([
 ]).register(dsbunnyRegistry, {
-	id: 'ViewportAgentRequestSchema',
+	id: 'ViewportAgentBodySchema',
 	description: 'Viewport Agent request schema',
 });
-export type ViewportAgentRequest = z.infer<typeof ViewportAgentRequestSchema>;
+export type ViewportAgentBody = z.infer<typeof ViewportAgentBodySchema>;
 
 export const ViewportAgentResponseSchema = z.union([
 	GetScreenshotResponseSchema,

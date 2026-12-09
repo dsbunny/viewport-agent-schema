@@ -17,13 +17,6 @@ export const ViewportAgentPingResponseSchema = z.object({
     id: 'ViewportAgentPingResponseSchema',
     description: 'Viewport Agent ping response schema',
 });
-export const GetScreenshotRequestSchema = z.object({
-    '@type': z.literal('GetScreenshotRequest')
-        .describe('Type of the get screenshot request'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'GetScreenshotRequestSchema',
-    description: 'Get screenshot request schema',
-});
 export const GetScreenshotResponseSchema = z.object({
     '@type': z.literal('GetScreenshotResponse')
         .describe('Type of the get screenshot response'),
@@ -40,10 +33,8 @@ export const GetScreenshotResponseSchema = z.object({
     description: 'Get screenshot response schema',
 });
 // #region API
-export const ViewportAgentRequestSchema = z.union([
-    GetScreenshotRequestSchema,
-]).register(dsbunnyRegistry, {
-    id: 'ViewportAgentRequestSchema',
+export const ViewportAgentBodySchema = z.union([]).register(dsbunnyRegistry, {
+    id: 'ViewportAgentBodySchema',
     description: 'Viewport Agent request schema',
 });
 export const ViewportAgentResponseSchema = z.union([

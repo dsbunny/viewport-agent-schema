@@ -4,10 +4,6 @@ export declare const ViewportAgentPingResponseSchema: z.ZodObject<{
     timestamp: z.ZodISODateTime;
 }, z.core.$strip>;
 export type ViewportAgentPingResponse = z.infer<typeof ViewportAgentPingResponseSchema>;
-export declare const GetScreenshotRequestSchema: z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetScreenshotRequest">;
-}, z.core.$strip>>;
-export type GetScreenshotRequest = z.infer<typeof GetScreenshotRequestSchema>;
 export declare const GetScreenshotResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetScreenshotResponse">;
     width: z.ZodNumber;
@@ -16,10 +12,8 @@ export declare const GetScreenshotResponseSchema: z.ZodObject<{
     uri: z.ZodURL;
 }, z.core.$strip>;
 export type GetScreenshotResponse = z.infer<typeof GetScreenshotResponseSchema>;
-export declare const ViewportAgentRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z.ZodObject<{
-    '@type': z.ZodLiteral<"GetScreenshotRequest">;
-}, z.core.$strip>>]>;
-export type ViewportAgentRequest = z.infer<typeof ViewportAgentRequestSchema>;
+export declare const ViewportAgentBodySchema: z.ZodUnion<readonly []>;
+export type ViewportAgentBody = z.infer<typeof ViewportAgentBodySchema>;
 export declare const ViewportAgentResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"GetScreenshotResponse">;
     width: z.ZodNumber;
