@@ -12,7 +12,7 @@ export declare const GetScreenshotResponseSchema: z.ZodObject<{
     uri: z.ZodURL;
 }, z.core.$strip>;
 export type GetScreenshotResponse = z.infer<typeof GetScreenshotResponseSchema>;
-export declare const ViewportAgentBodySchema: z.ZodUnion<readonly []>;
+export declare const ViewportAgentBodySchema: z.ZodNever;
 export type ViewportAgentBody = z.infer<typeof ViewportAgentBodySchema>;
 export declare const ViewportAgentResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"GetScreenshotResponse">;

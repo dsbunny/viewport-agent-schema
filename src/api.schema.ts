@@ -39,8 +39,8 @@ export const GetScreenshotResponseSchema = z.object({
 export type GetScreenshotResponse = z.infer<typeof GetScreenshotResponseSchema>;
 
 // #region API
-export const ViewportAgentBodySchema = z.union([
-]).register(dsbunnyRegistry, {
+// No request bodies are defined yet; an empty z.union() throws on construction.
+export const ViewportAgentBodySchema = z.never().register(dsbunnyRegistry, {
 	id: 'ViewportAgentBodySchema',
 	description: 'Viewport Agent request schema',
 });

@@ -33,7 +33,8 @@ export const GetScreenshotResponseSchema = z.object({
     description: 'Get screenshot response schema',
 });
 // #region API
-export const ViewportAgentBodySchema = z.union([]).register(dsbunnyRegistry, {
+// No request bodies are defined yet; an empty z.union() throws on construction.
+export const ViewportAgentBodySchema = z.never().register(dsbunnyRegistry, {
     id: 'ViewportAgentBodySchema',
     description: 'Viewport Agent request schema',
 });
